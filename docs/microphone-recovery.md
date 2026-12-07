@@ -71,13 +71,31 @@ Confirmed software problems fixed in this pass:
   settings still apply. Enabling monitoring after SDL playback initialization
   requires restarting the app to select the smaller automatic output buffer.
 
-Every two seconds, active capture devices are checked for stopped streams or no
-new PCM for at least 1.5 seconds. This uses callback freshness, so quiet/unpitched
-singing does not trigger a restart. Recovery clears stale pitch state and retries
-the same input. SDL requires one matching named device; BASS checks the original
-name/driver identity and refuses ambiguous duplicates. A missing, renamed or
-ambiguous input can still require microphone setup; a different default device
-is never silently substituted.
+While capture is started, the main loop checks linked capture devices at
+three-second intervals. Since 980e384, recovery is based on backend stream
+status, not callback age: BASS retries a missing or stopped recording stream;
+SDL retries an absent or stopped handle for a uniquely matching named device.
+An apparently active stream that stops delivering PCM is not automatically
+restarted by this check. The separate 250 ms pitch-freshness guard still
+invalidates stale input. BASS checks the original device ID and name/driver
+identity and refuses duplicates in its known device list. A missing, renamed,
+renumbered or ambiguous input can still require microphone setup; a different
+default device is never silently substituted.
+
+On Windows, the SDL message hook observes device-change notifications. The
+200 ms debounce is measured from the latest notification. Device-list refresh
+is deferred while capture is active or a screen transition is pending; the
+microphone setup screen can rebuild its selectors when refresh is permitted.
+This notification path does not itself prove recovery during a song.
+
+For physical USB and Bluetooth qualification, verify each available backend
+separately: unplug/disconnect the assigned microphone while singing, confirm
+stale input no longer earns score, reconnect it, confirm fresh PCM and pitch
+return on the same assigned player without restarting playback, and repeat
+with a different/default microphone present. Record the backend, device type,
+build identity, elapsed recovery time and whether reopening setup was needed.
+An active-but-silent stream and a changed device ID are explicit remaining
+cases, not established automatic-recovery guarantees.
 
 Run `tests/run_monitor_tests.ps1 -CompilerRoot <FPC-root>` on Windows for the real
 queue/render and production soft-mixer/converter tests. They cover wrap integrity,
