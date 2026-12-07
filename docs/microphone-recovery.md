@@ -104,6 +104,12 @@ and mono 44.1-to-stereo 48 kHz conversion. The game E2E fixture enables monitori
 while synthetic singing is scored, exercises the volume and background-music
 selectors, checks their exit/save behavior, and captures the actual options UI.
 
+On Windows with a working SDL video driver, add `-NativeMessageHook` to the
+monitor test command. This opt-in regression posts a generated device-change
+message to a hidden SDL window and checks delivery through the actual Windows
+message hook, one-time consumption, and unhooking. It does not register a real
+microphone, unplug hardware, or validate capture recovery on a physical device.
+
 These checks use synthetic PCM and dummy playback. Physical microphone dropout
 recovery and acoustic input-to-speaker latency have not been measured. The 40 ms
 limit bounds the application queue, not total driver/device/Bluetooth latency.
