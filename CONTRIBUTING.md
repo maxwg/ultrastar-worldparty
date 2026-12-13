@@ -3,7 +3,7 @@
 This guide covers source builds and focused checks for the WorldParty source
 fork. See [README.md](README.md) for project status and the documentation map.
 
-Agents own planning, execution, independent verification, and handoff for authorized work. Use tools already approved for the task and reversible workarounds while preserving provenance and local game data and respecting the documented limits on build, test, and install effects. Escalate only when actual access is unavailable, a required approval is missing, or an irreversible decision is needed; do not bypass denials or expand permissions.
+**Agent-first workflow.** Agents make final decisions on routine implementation, review, and verification within their authority. Use approved tools to resolve reversible blockers yourself. Proceed without waiting for a person to make routine decisions. Own planning through handoff and verify results independently. Honor required permissions, safety checks, independent reviews, and release gates. Preserve provenance and local game data. Respect the documented limits on builds, tests, and installation. Escalate only for missing access, required approvals, or irreversible decisions. Never bypass a denial or expand permissions.
 
 ## Preserve provenance
 
